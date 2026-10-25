@@ -21,6 +21,8 @@ const accountRuntimeTests = [
   'src/stores/chat/session-store-lifecycle.browser.test.ts',
   'src/stores/modules/airi-card-sync.browser.test.ts',
 ]
+// This test lists the accounts of the whole origin. Other browser tests leave data of other accounts, so it runs first.
+const accountListingTests = ['src/services/account-device-data.browser.test.ts']
 // Vitest names each browser instance in place, so each project needs its own object.
 function browser() {
   return {
@@ -100,9 +102,19 @@ export default defineConfig({
         test: {
           name: 'browser',
           include: ['src/**/*.browser.test.ts'],
-          exclude: ['**/node_modules/**', ...accountRuntimeTests],
+          exclude: ['**/node_modules/**', ...accountRuntimeTests, ...accountListingTests],
           setupFiles: ['@proj-airi/stage-shared/account-scope/testing'],
           browser: browser(),
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'browser-account-listing',
+          include: accountListingTests,
+          setupFiles: ['@proj-airi/stage-shared/account-scope/testing'],
+          browser: browser(),
+          sequence: { groupOrder: -1 },
         },
       },
       {

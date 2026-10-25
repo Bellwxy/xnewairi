@@ -16,6 +16,9 @@ const PAGELESS_SPEECH_PROVIDERS = new Set([
   // This provider is the "None" engine. It takes no credentials. The Speech
   // module lists it as a selectable source.
   'speech-noop',
+  // This provider is the built-in voice. It takes no credentials. The Speech
+  // settings page turns it on and off.
+  'local-speech',
 ])
 
 // NOTICE:
